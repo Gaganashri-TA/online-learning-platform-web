@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses - LearnHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">LearnHub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/my-courses" class="active">My Courses</a></li>
+                <li th:if="${session.userId == null}"><a href="/login">Login</a></li>
+                <li th:if="${session.userId != null}"><a href="/logout">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="my-courses-page">
+        <div class="container">
+            <h1 class="page-title">My Courses</h1>
+            
+            <div th:if="${enrolledCourses.empty}" class="empty-state">
+                <i class="fas fa-book-open"></i>
+                <h3>No courses yet!</h3>
+                <p>Start your learning journey by enrolling in a course.</p>
+                <a href="/courses" class="btn btn-primary">Browse Courses</a>
+            </div>
+            
+            <div class="enrolled-courses">
+                <div th:each="course,iterStat : ${enrolledCourses}" class="enrolled-card">
+                    <img th:src="${course.imageUrl}" alt="Course Image" class="enrolled-img">
+                    <div class="enrolled-info">
+                        <h3 th:text="${course.title}">Course Title</h3>
+                        <p th:text="${course.instructor}">Instructor</p>
+                        <div class="progress-section">
+                            <div class="progress-label">
+                                <span>Progress</span>
+                                <span class="progress-percent" th:id="'progress-' + ${iterStat.index}">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" th:id="'progress-fill-' + ${iterStat.index}" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="lessons-section">
+                            <h4>Course Lessons</h4>
+                            <div class="lesson-list" th:id="'lessons-' + ${iterStat.index}">
+                                <!-- Dynamic lessons from JavaScript -->
+                            </div>
+                        </div>
+                        <div class="enrolled-actions">
+                            <form method="post" th:action="@{/remove-enrollment}">
+                                <input type="hidden" name="enrollmentId" th:value="${enrollments[iterStat.index].id}">
+                                <button type="submit" class="btn-remove">Remove from My Courses</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 LearnHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

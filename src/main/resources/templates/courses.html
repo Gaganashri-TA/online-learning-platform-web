@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - LearnHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">LearnHub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses" class="active">Courses</a></li>
+                <li><a href="/my-courses">My Courses</a></li>
+                <li th:if="${session.userId == null}"><a href="/login">Login</a></li>
+                <li th:if="${session.userId != null}"><a href="/logout">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="courses-page">
+        <div class="container">
+            <h1 class="page-title">All Courses</h1>
+            
+            <div class="search-filter">
+                <form method="get" action="/courses" class="search-form">
+                    <input type="text" name="search" placeholder="Search courses by title..." class="search-input" th:value="${searchKeyword}">
+                    <button type="submit" class="btn-search"><i class="fas fa-search"></i></button>
+                </form>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="DevOps">DevOps</option>
+                </select>
+            </div>
+
+            <div class="courses-grid">
+                <div th:each="course : ${courses}" class="course-card">
+                    <img th:src="${course.imageUrl}" alt="Course Image" class="course-img">
+                    <div class="course-info">
+                        <h3 th:text="${course.title}">Course Title</h3>
+                        <p th:text="${course.description}">Description</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-user"></i> <span th:text="${course.instructor}">Instructor</span></span>
+                            <span><i class="fas fa-clock"></i> <span th:text="${course.duration}"></span> hours</span>
+                            <span><i class="fas fa-tag"></i> <span th:text="${course.level}"></span></span>
+                        </div>
+                        <div class="course-price">
+                            <span th:if="${course.price == 0}" class="free">Free</span>
+                            <span th:if="${course.price > 0}" class="paid">$<span th:text="${course.price}"></span></span>
+                        </div>
+                        <a th:href="'/courses/' + ${course.id}" class="btn btn-outline">View Course</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 LearnHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

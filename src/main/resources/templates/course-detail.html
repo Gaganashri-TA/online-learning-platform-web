@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${course.title} + ' - LearnHub'">Course Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">LearnHub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/my-courses">My Courses</a></li>
+                <li th:if="${session.userId == null}"><a href="/login">Login</a></li>
+                <li th:if="${session.userId != null}"><a href="/logout">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="course-detail-page">
+        <div class="container">
+            <div class="course-detail">
+                <div class="course-detail-header">
+                    <h1 th:text="${course.title}">Course Title</h1>
+                    <div class="instructor-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Created by <strong th:text="${course.instructor}">Instructor</strong></span>
+                    </div>
+                </div>
+                
+                <div class="course-detail-content">
+                    <div class="course-main">
+                        <img th:src="${course.imageUrl}" alt="Course Image" class="course-detail-img">
+                        <div class="course-description">
+                            <h3>About this course</h3>
+                            <p th:text="${course.description}">Description</p>
+                        </div>
+                    </div>
+                    
+                    <div class="course-sidebar">
+                        <div class="course-sidebar-card">
+                            <div class="course-price-large">
+                                <span th:if="${course.price == 0}" class="free-large">Free</span>
+                                <span th:if="${course.price > 0}" class="paid-large">$<span th:text="${course.price}"></span></span>
+                            </div>
+                            <div class="course-stats">
+                                <p><i class="fas fa-clock"></i> Duration: <span th:text="${course.duration}"></span> hours</p>
+                                <p><i class="fas fa-signal"></i> Level: <span th:text="${course.level}"></span></p>
+                                <p><i class="fas fa-tag"></i> Category: <span th:text="${course.category}"></span></p>
+                            </div>
+                            <form th:if="${session.userId != null}" method="post" action="/enroll">
+                                <input type="hidden" name="courseId" th:value="${course.id}">
+                                <button type="submit" class="btn btn-primary btn-block">Enroll Now</button>
+                            </form>
+                            <a th:if="${session.userId == null}" href="/login" class="btn btn-primary btn-block">Login to Enroll</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 LearnHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
